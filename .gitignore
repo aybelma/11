@@ -1,0 +1,17 @@
+/vendor/
+/composer.lock
+/uploads/logos/*
+/uploads/covers/*
+/uploads/dishes/*
+/uploads/bank/*
+!/uploads/**/.gitkeep
+!/uploads/.htaccess
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editeurs
+.vscode/
+.idea/
+*.swp

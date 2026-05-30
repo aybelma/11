@@ -1,0 +1,21 @@
+# --- Apache : URL propres + sécurité ---
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /menu/slug -> menu.php?slug=slug
+    RewriteRule ^menu/([a-z0-9\-]+)/?$ menu.php?slug=$1 [L,QSA]
+</IfModule>
+
+# Bloque l'accès direct aux dossiers sensibles
+<FilesMatch "\.(env|sql|md|json|lock)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

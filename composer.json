@@ -1,0 +1,16 @@
+{
+    "name": "menusresto/app",
+    "description": "Plateforme de menus en ligne pour restaurants (PHP + MySQL).",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "endroid/qr-code": "^5.0"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

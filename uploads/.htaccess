@@ -1,0 +1,6 @@
+# Empêche toute exécution de PHP / scripts dans les dossiers d'upload
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|sh|asp|aspx)$">
+    Require all denied
+</FilesMatch>
+Options -ExecCGI
+AddType text/plain .php .phtml .php3 .php4 .php5 .php7 .phps

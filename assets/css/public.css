@@ -1,0 +1,207 @@
+/* =====================================================================
+   public.css — Page publique du menu (consultée par le client final)
+   Mobile-first. Variables --cp / --cs / --font appliquées par menu.php.
+   Deux thèmes : clair (body.theme-clair) et sombre (body.theme-sombre).
+   ===================================================================== */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font, system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ---- Thème clair (par défaut) ---- */
+body.theme-clair {
+    --bg: var(--cs, #faf8f3);
+    --surface: #ffffff;
+    --text: #1c1c1c;
+    --muted: #6c6660;
+    --border: rgba(0,0,0,.08);
+    background: var(--bg);
+    color: var(--text);
+}
+/* ---- Thème sombre ---- */
+body.theme-sombre {
+    --bg: #121110;
+    --surface: #1e1c1a;
+    --text: #f3efe6;
+    --muted: #9e988e;
+    --border: rgba(255,255,255,.08);
+    background: var(--bg);
+    color: var(--text);
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ----------- Hero ----------- */
+.m-hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--cp, #c0392b) 0%, color-mix(in srgb, var(--cp, #c0392b) 60%, #000) 100%);
+    background-size: cover; background-position: center;
+    color: var(--cp-text, #fff);
+    padding: 70px 24px 60px;
+    text-align: center;
+}
+.m-hero-inner { max-width: 720px; margin: 0 auto; }
+.m-logo {
+    width: 86px; height: 86px; border-radius: 50%;
+    object-fit: cover; margin: 0 auto 18px;
+    border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    background: #fff;
+}
+.m-hero h1 {
+    font-size: clamp(30px, 7vw, 52px); margin: 0 0 12px;
+    font-weight: 800; letter-spacing: -.01em;
+    text-shadow: 0 2px 18px rgba(0,0,0,.25);
+}
+.m-sub { font-size: 16px; opacity: .95; margin: 0; }
+
+/* ----------- Tabs catégories (sticky) ----------- */
+.m-tabs {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 4px;
+    overflow-x: auto; padding: 8px 12px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.m-tabs::-webkit-scrollbar { display: none; }
+.m-tabs a {
+    flex-shrink: 0;
+    padding: 8px 16px; border-radius: 99px;
+    font-size: 14px; font-weight: 600;
+    color: var(--muted); text-decoration: none;
+    transition: background .15s, color .15s;
+}
+.m-tabs a:hover { color: var(--text); }
+.m-tabs a.is-active {
+    background: var(--cp); color: var(--cp-text);
+}
+
+/* ----------- Contenu principal ----------- */
+.m-main {
+    max-width: 760px; margin: 0 auto;
+    padding: 24px 16px 60px;
+}
+.m-empty {
+    text-align: center; padding: 60px 20px;
+    color: var(--muted); font-size: 15px;
+}
+
+/* ----------- Catégorie ----------- */
+.m-cat { margin-bottom: 40px; scroll-margin-top: 70px; }
+.m-cat-head { margin-bottom: 18px; padding: 0 4px; }
+.m-cat-head h2 {
+    font-size: 22px; font-weight: 800; letter-spacing: -.01em;
+    margin: 0; position: relative; padding-bottom: 8px;
+    display: inline-block;
+}
+.m-cat-head h2::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 40px; height: 3px; border-radius: 99px;
+    background: var(--cp);
+}
+.m-cat-head p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+
+/* ----------- Plats ----------- */
+.m-dishes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.m-dish {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 14px;
+    align-items: stretch;
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+.m-dish:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(0,0,0,.15);
+}
+.m-dish:has(.m-dish-img:empty) { grid-template-columns: 1fr; }
+body.theme-sombre .m-dish { box-shadow: 0 1px 0 rgba(255,255,255,.02) inset; }
+.m-dish-img {
+    width: 100px; height: 100px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ececec;
+    display: block;
+}
+.m-dish-img img { width: 100%; height: 100%; object-fit: cover; }
+.m-dish-body { display: flex; flex-direction: column; min-width: 0; }
+.m-dish-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 10px; margin-bottom: 4px;
+}
+.m-dish-head h3 {
+    margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.005em;
+    overflow-wrap: anywhere;
+}
+.m-price {
+    font-weight: 700; font-size: 15px;
+    color: var(--cp);
+    white-space: nowrap; flex-shrink: 0;
+}
+.m-desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+
+/* ----------- Footer ----------- */
+.m-foot {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 16px 24px;
+    text-align: center;
+}
+.m-info {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    max-width: 720px; margin: 0 auto 24px;
+}
+.m-info > div { display: flex; flex-direction: column; gap: 4px; padding: 8px; }
+.m-info strong {
+    font-size: 11px; color: var(--cp); letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 700;
+}
+.m-info span { color: var(--text); font-size: 14px; }
+.m-social {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+.m-social a {
+    padding: 8px 16px; border: 1px solid var(--border);
+    border-radius: 99px; text-decoration: none;
+    font-size: 13px; font-weight: 600; color: var(--text);
+    transition: background .15s, border-color .15s;
+}
+.m-social a:hover { background: var(--cp); color: var(--cp-text); border-color: var(--cp); }
+.m-credits { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+
+/* ----------- Tablette / desktop ----------- */
+@media (min-width: 680px) {
+    .m-main { padding: 36px 24px 80px; }
+    .m-dish { grid-template-columns: 140px 1fr; gap: 18px; padding: 16px; }
+    .m-dish-img { width: 140px; height: 140px; }
+    .m-dish-head h3 { font-size: 17px; }
+    .m-cat-head h2 { font-size: 26px; }
+}
+
+/* ----------- 404 / offline ----------- */
+body.oops {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #141414; color: #fff; padding: 20px;
+    font-family: system-ui, sans-serif;
+}
+.oops-card { text-align: center; max-width: 460px; }
+.oops-card h1 { font-size: 72px; margin: 0 0 10px; letter-spacing: -.04em; }
+.oops-card p { color: #aaa; margin-bottom: 20px; }
+.oops-card a { color: #fff; border-bottom: 1px solid #fff; }
